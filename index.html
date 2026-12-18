@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOEFL ITP Skills Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#14213d; --muted:#56607a; --line:#d9deea;
+  --accent:#1f4fd1; --accent-soft:#e3eafc; --gold:#f2b705;
+  --read:#0f7a5a; --read-soft:#dcf3ea;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0e1424; --surface:#161e33; --ink:#e8ecf6; --muted:#9aa5c0; --line:#2a3552;
+  --accent:#8eabff; --accent-soft:#1f2c52; --gold:#f2c23a;
+  --read:#5fd3a9; --read-soft:#123a2e; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:.35em 0 .3em;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 62%,var(--gold) 62%,var(--gold) 90%,transparent 90%);padding:0 .08em}
+.lead{max-width:62ch;color:var(--muted);font-size:1.08rem;margin:0}
+h2{font-family:var(--display);font-weight:700;font-size:1.45rem;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:32px 0 8px}
+#q{flex:1 1 220px;min-width:0;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.88rem;font-weight:700;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.group{margin-top:28px}
+.group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.group-head .count{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;min-width:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:.8rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.structure .tag{background:#fbefd2;color:#8a5a00}
+.structure .card .go{color:#8a5a00}
+@media (prefers-color-scheme: dark){.structure .tag{background:#3a2d10;color:#f0c062}.structure .card .go{color:#f0c062}}
+.reading .tag{background:var(--read-soft);color:var(--read)}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.25;margin:4px 0 0;text-wrap:balance}
+.card .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--accent);font-size:.92rem}
+.reading .card .go{color:var(--read)}
+.empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s ease,border-color .15s}.card:hover{transform:translateY(-2px);border-color:var(--accent)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">CAA Virtual · BUAP</div>
+  <h1>TOEFL ITP <span>Skills</span> Practice</h1>
+  <p class="lead">All the Listening, Structure and Reading skills in one place. Choose a skill, study the explanation, listen to the audio and do the exercises.</p>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search a skill or number (e.g. idioms, passive, skill 12)" aria-label="Search a skill">
+    <div class="chips" role="group" aria-label="Filter by section">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="listening" aria-pressed="false">Listening</button>
+      <button class="chip" data-f="structure" aria-pressed="false">Structure</button>
+      <button class="chip" data-f="reading" aria-pressed="false">Reading</button>
+    </div>
+  </div>
+
+  <div id="groups"></div>
+  <p class="empty" id="empty" hidden>No skills match your search.</p>
+
+  <footer>TOEFL ITP preparation · Centro de Autoacceso Virtual, BUAP</footer>
+</main>
+<script>
+const BASE = "https://recursosdidacticosenlinea.github.io/";
+const SKILLS = [
+  { s:"listening", tag:"Skill 1", title:"Focus on the second line", repo:"skill-1-focus-on-the-second-line" },
+  { s:"listening", tag:"Skill 2", title:"Choose answers with synonyms", repo:"skill-2" },
+  { s:"listening", tag:"Skill 3", title:"Avoid similar sounds", repo:"SKILL-3-AVOID-SIMILAR-SOUNDS" },
+  { s:"listening", tag:"Skill 4", title:"Draw conclusions about who, what, where", repo:"Draw-conclusions-about-who-what-where" },
+  { s:"listening", tag:"Skill 5", title:"Listen for who and what in passives", repo:"Skill-5-Listen-for-Who-and-What-in-Passives" },
+  { s:"listening", tag:"Skill 6", title:"Listen for who and what with multiple nouns", repo:"Skill6-Listen-for-Who-and-What-with-Multiple-Nouns" },
+  { s:"listening", tag:"Skill 7", title:"Listen for negative expressions", repo:"SKILL-7-Listen-for-Negative-Expressions" },
+  { s:"listening", tag:"Skill 8", title:"Listen for double negative expressions", repo:"SKILL-8-Listen-for-Double-Negative-Expressions" },
+  { s:"listening", tag:"Skill 9", title:"Listen for “almost negative” expressions", repo:"SKILL-9-Listen-for-Almost-Negative-Expressions" },
+  { s:"listening", tag:"Skill 10", title:"Listen for negatives with comparatives", repo:"SKILL-10-Listen-for-Negatives-with-Comparatives" },
+  { s:"listening", tag:"Skill 11", title:"Listen for expressions of agreement", repo:"SKILL-11-Listen-for-Expressions-of-Agreement" },
+  { s:"listening", tag:"Skill 12", title:"Listen for expressions of uncertainty and suggestion", repo:"SKILL-12-Listen-for-Expressions-of-Uncertainty-and-Suggestion" },
+  { s:"listening", tag:"Skill 13", title:"Listen for emphatic expressions of surprise", repo:"SKILL-13-Listen-for-Emphatic-Expressions-of-Surprise" },
+  { s:"listening", tag:"Skill 14", title:"Listen for wishes", repo:"SKILL14-Listen-for-Wishes" },
+  { s:"listening", tag:"Skill 15", title:"Listen for untrue conditions", repo:"SKILL-15-Listen-for-Untrue-Conditions" },
+  { s:"listening", tag:"Skill 16", title:"Listen for two- and three-part verbs", repo:"SKILL-16-Listen-for-two--and-three-part-verbs" },
+  { s:"listening", tag:"Skill 17", title:"Listen for idioms", repo:"SKILL-17-Listen-for-idioms" },
+  { s:"listening", tag:"Part B", title:"The Listening Part B questions", repo:"Recursosdidacticosenlinea-THE-LISTENING-PART-B-QUESTIONS" },
+  { s:"reading", tag:"Skill 1", title:"Answer main idea questions correctly", repo:"SKILL-1-ANSWER-MAIN-IDEA-QUESTIONS-CORRECTLY" },
+  { s:"reading", tag:"Skill 2", title:"Recognize the organization of ideas", repo:"SKILL-2-RECOGNIZE-THE-ORGANIZATION-OF-IDEAS" },
+  { s:"reading", tag:"Skill 3", title:"Answer stated detail questions correctly", repo:"SKILL-3-ANSWER-STATED-DETAIL-QUESTIONS-CORRECTLY" },
+  { s:"reading", tag:"Skill 4", title:"Find “unstated” details", repo:"SKILL-4-FIND-UNSTATED-DETAILS" },
+  { s:"reading", tag:"Skill 5", title:"Find pronoun referents", repo:"SKILL-5-FIND-PRONOUN-REFERENTS" },
+  { s:"reading", tag:"Skill 6", title:"Answer implied detail questions correctly", repo:"SKILL-6-ANSWER-IMPLIED-DETAIL-QUESTIONS-CORRECTLY" },
+  { s:"reading", tag:"Skill 7", title:"Answer transition questions correctly", repo:"SKILL-7-ANSWER-TRANSITION-QUESTIONS-CORRECTLY" },
+  { s:"reading", tag:"Skill 8", title:"Find definitions from structural clues", repo:"SKILL-8-FIND-DEFINITIONS-FROM-STRUCTURAL-CLUES" },
+  { s:"reading", tag:"Skill 9", title:"Determine meanings from word parts", repo:"SKILL-9-DETERMINE-MEANINGS-FROM-WORD-PARTS" },
+  { s:"reading", tag:"Skill 10", title:"Use context to determine meanings of difficult words", repo:"SKILL-10-USE-CONTEXT-TO-DETERMINE-MEANINGS-OF-DIFFICULT-WORDS" },
+  { s:"reading", tag:"Skill 11", title:"Use context to determine meanings of simple words", repo:"SKILL-11-USE-CONTEXT-TO-DETERMINE-MEANINGS-OF-SIMPLE-WORDS" },
+  { s:"reading", tag:"Skill 12", title:"Determine where specific information is found", repo:"SKILL-12-DETERMINE-WHERE-SPECIFIC-INFORMATION-IS-FOUND" },
+  { s:"reading", tag:"Skill 13", title:"Determine the tone, purpose, or course", repo:"SKILL-13-DETERMINE-THE-TONE-PURPOSE-OR-COURSE" },
+  { s:"structure", tag:"Skill 1", title:"Be sure the sentence has a subject and a verb", repo:"SKILL-1-BE-SURE-THE-SENTENCE-HAS-A-SUBJECT-AND-A-VERB" },
+  { s:"structure", tag:"Skill 2", title:"Be careful of objects of prepositions", repo:"SKILL-2-BE-CAREFUL-OF-OBJECTS-OF-PREPOSITIONS" },
+  { s:"structure", tag:"Skill 3", title:"Be careful of appositives", repo:"SKILL-3-BE-CAREFUL-OF-APPOSITIVES" },
+  { s:"structure", tag:"Skill 4", title:"Be careful of present participles", repo:"SKILL-4-BE-CAREFUL-OF-PRESENT-PARTICIPLES" },
+  { s:"structure", tag:"Skill 5", title:"Be careful of past participles", repo:"SKILL-5-BE-CAREFUL-OF-PAST-PARTICIPLES" },
+  { s:"structure", tag:"Skill 6", title:"Use coordinate connectors correctly", repo:"SKILL-6-USE-COORDINATE-CONNECTORS-CORRECTLY" },
+  { s:"structure", tag:"Skill 7", title:"Use adverb time and cause connectors correctly", repo:"SKILL-7-USE-ADVERB-TIME-AND-CAUSE-CONNECTORS-CORRECTLY" },
+  { s:"structure", tag:"Skill 8", title:"Use other adverb connectors correctly", repo:"SKILL-8-USE-OTHER-ADVERB-CONNECTORS-CORRECTLY" },
+  { s:"structure", tag:"Skill 9", title:"Use noun clause connectors correctly", repo:"SKILL-9-USE-NOUN-CLAUSE-CONNECTORS-CORRECTLY" },
+  { s:"structure", tag:"Skill 10", title:"Use noun clause connector subjects correctly", repo:"SKILL-10-USE-NOUN-CLAUSE-CONNECTOR-SUBJECTS-CORRECTLY" },
+  { s:"structure", tag:"Skill 11", title:"Use adjective clause connectors correctly", repo:"SKILL-11-USE-ADJECTIVE-CLAUSE-CONNECTORS-CORRECTLY" },
+  { s:"structure", tag:"Skill 12", title:"Use adjective clause connector subjects correctly", repo:"SKILL-12-USE-ADJECTIVE-CLAUSE-CONNECTOR-SUBJECTS-CORRECTLY" },
+  { s:"structure", tag:"Skill 13", title:"Use reduced adjective clauses correctly", repo:"SKILL-13-USE-REDUCED-ADJECTIVE-CLAUSES-CORRECTLY" },
+  { s:"structure", tag:"Skill 14", title:"Use reduced adverb clauses correctly", repo:"-SKILL-14-USE-REDUCED-ADVERB-CLAUSES-CORRECTLY" },
+  { s:"structure", tag:"Skill 15", title:"Invert the subject and verb with question words", repo:"SKILL-15-INVERT-THE-SUBJECT-ANDVERB-WITH-QUESTION-WORDS" },
+  { s:"structure", tag:"Skill 16", title:"Invert the subject and verb with place expressions", repo:"SKILL-16-INVERT-THE-SUBJECT-AND-VERB-WITH-PLACE-EXPRESSIONS" },
+  { s:"structure", tag:"Skill 17", title:"Invert the subject and verb with negatives", repo:"SKILL-17-INVERT-THE-SUBJECT-AND-VERB-WITH-NEGATIVES" },
+  { s:"structure", tag:"Skill 18", title:"Invert the subject and verb with conditionals", repo:"SKILL-18-INVERT-THE-SUBJECT-AND-VERB-WITH-CONDITIONALS" },
+  { s:"structure", tag:"Skill 19", title:"Invert the subject and verb with comparisons", repo:"SKILL-19-INVERT-THE-SUBJECT-AND-VERB-WITH-COMPARISONS" },
+  { s:"structure", tag:"Skill 20", title:"Make verbs agree after prepositional phrases", repo:"SKILL-20-MAKE-VERBS-AGREE-AFTER-PREPOSITIONAL-PHRASES" },
+  { s:"structure", tag:"Skill 21", title:"Make verbs agree after expressions of quantity", repo:"SKILL-21-MAKE-VERBS-AGREE-AFTER-EXPRESSIONS-OF-QUANTITY" },
+  { s:"structure", tag:"Skill 22", title:"Make inverted verbs agree", repo:"SKILL-22-MAKE-INVERTED-VERBS-AGREE" },
+  { s:"structure", tag:"Skill 23", title:"Make verbs agree after certain words", repo:"SKILL-23-MAKE-VERBS-AGREE-AFTER-CERTAIN-WORDS" },
+  { s:"structure", tag:"Skill 24", title:"Use parallel structure with coordinate conjunctions", repo:"SKILL-24-USE-PARALLEL-STRUCTURE-WITH-COORDINATE-CONJUNCTIONS" },
+  { s:"structure", tag:"Skill 25", title:"Use parallel structure with paired conjunctions", repo:"SKILL-25-USE-PARALLEL-STRUCTURE-WITH-PAIRED-CONJUNCTIONS" },
+  { s:"structure", tag:"Skill 26", title:"Use parallel structure with comparisons", repo:"SKILL-26-USE-PARALLEL-STRUCTURE-WITH-COMPARISONS" },
+  { s:"structure", tag:"Skill 27", title:"Form comparatives and superlatives correctly", repo:"SKILL-27-FORM-COMPARATIVES-AND-SUPERLATIVES-CORRECTLY" },
+  { s:"structure", tag:"Skill 28", title:"Use comparatives and superlatives correctly", repo:"SKILL-28-USE-COMPARATIVES-AND-SUPERLATIVES-CORRECTLY" },
+  { s:"structure", tag:"Skill 29", title:"Use the irregular -er, -er structure correctly", repo:"SKILL-29-USE-THE-IRREGULAR-ER-ER-STRUCTURE-CORRECTLY" },
+  { s:"structure", tag:"Skill 30", title:"After “have”, use the past participle", repo:"SKILL-30-AFTER-HAVE-USE-THE-PAST-PARTICIPLE" },
+  { s:"structure", tag:"Skill 31", title:"After “be”, use the present participle or the past participle", repo:"SKILL-31-AFTER-BE-USE-THE-PRESENT-PARTICIPLE-OR-THE-PAST-PARTICIPLE" },
+  { s:"structure", tag:"Skill 32", title:"After “will”, “would” or other modals, use the base form of the verb", repo:"SKILL-32-AFTER-WILL-WOULD-OR-OTHER-MODALS-USE-THE-BASE-FORM-OF-THE-VERB" },
+  { s:"structure", tag:"Skill 33", title:"Know when to use the past with the present", repo:"SKILL-33-KNOW-WHEN-TO-USE-THE-PAST-WITH-THE-PRESENT" },
+  { s:"structure", tag:"Skill 34", title:"Use “have” and “had” correctly", repo:"SKILL-34-USE-HAVE-AND-HAD-CORRECTLY" },
+  { s:"structure", tag:"Skill 35", title:"Use the correct tense with time expressions", repo:"SKILL-35-USE-THE-CORRECT-TENSE-WITH-TIME-EXPRESSIONS" },
+  { s:"structure", tag:"Skill 36", title:"Use the correct tense with “will” and “would”", repo:"SKILL-36-USE-THE-CORRECT-TENSE-WITH-WILL-AND-WOULD" },
+  { s:"structure", tag:"Skill 37", title:"Use the correct form of the passive", repo:"SKILL-37-USE-THE-CORRECT-FORM-OF-THE-PASSIVE" },
+  { s:"structure", tag:"Skill 38", title:"Recognize active and passive meanings", repo:"SKILL-38-RECOGNIZE-ACTIVE-AND-PASSIVE-MEANINGS" },
+  { s:"structure", tag:"Skill 39", title:"Use the correct singular or plural noun", repo:"SKILL-39-USE-THE-CORRECT-SINGULAR-OR-PLURAL-NOUN" },
+  { s:"structure", tag:"Skill 40", title:"Distinguish countable and uncountable nouns", repo:"SKILL-40-DISTINGUISH-COUNTABLE-AND-UNCOUNTABLE-NOUNS" },
+  { s:"structure", tag:"Skill 41", title:"Recognize irregular plurals of nouns", repo:"SKILL-41-RECOGNIZE-IRREGULAR-PLURALS-OF-NOUNS" },
+  { s:"structure", tag:"Skill 42", title:"Distinguish the person from the thing", repo:"SKILL-42-DISTINGUISH-THE-PERSON-FROM-THE-THING" },
+  { s:"structure", tag:"Skill 43", title:"Distinguish subject and object pronouns", repo:"SKILL-43-DISTINGUISH-SUBJECT-AND-OBJECT-PRONOUNS" },
+  { s:"structure", tag:"Skill 44", title:"Distinguish possessive adjectives and pronouns", repo:"SKILL-44-DISTINGUISH-POSSESSIVE-ADJECTIVES-AND-PRONOUNS" },
+  { s:"structure", tag:"Skill 45", title:"Check pronoun reference for agreement", repo:"SKILL-45-CHECK-PRONOUN-REFERENCE-FOR-AGREEMENT" },
+  { s:"structure", tag:"Skill 46", title:"Use basic adjectives and adverbs correctly", repo:"SKILL-46-USE-BASIC-ADJECTIVES-AND-ADVERBS-CORRECTLY" },
+  { s:"structure", tag:"Skill 47", title:"Use adjectives after linking verbs", repo:"SKILL-47-USE-ADJECTIVES-AFTER-LINKING-VERBS" },
+  { s:"structure", tag:"Skill 48", title:"Position adjectives and adverbs correctly", repo:"SKILL-48-POSITION-ADJECTIVES-AND-ADVERBS-CORRECTLY" },
+  { s:"structure", tag:"Skill 49", title:"Recognize -ly adjectives", repo:"SKILL-49-RECOGNIZE-LY-ADJECTIVES" },
+  { s:"structure", tag:"Skill 50", title:"Use predicate adjectives correctly", repo:"SKILL-50-USE-PREDICATE-ADJECTIVES-CORRECTLY" },
+  { s:"structure", tag:"Skill 51", title:"Use -ed and -ing adjectives correctly", repo:"SKILL-51-USE-ED-AND-ING-ADJECTIVES-CORRECTLY" },
+  { s:"structure", tag:"Skill 52", title:"Use articles with singular nouns", repo:"SKILL-52-USE-ARTICLES-WITH-SINGULAR-NOUNS" },
+  { s:"structure", tag:"Skill 53", title:"Distinguish “a” and “an”", repo:"SKILL-53-DISTINGUISH-A-AND-AN" },
+  { s:"structure", tag:"Skill 54", title:"Make articles agree with nouns", repo:"SKILL-54-MAKE-ARTICLES-AGREE-WITH-NOUNS" },
+  { s:"structure", tag:"Skill 55", title:"Distinguish specific and general ideas", repo:"SKILL-55-DISTINGUISH-SPECIFIC-AND-GENERAL-IDEAS" },
+  { s:"structure", tag:"Skill 56", title:"Recognize incorrect prepositions", repo:"SKILL-56-RECOGNIZE-INCORRECT-PREPOSITIONS" },
+  { s:"structure", tag:"Skill 57", title:"Recognize when prepositions have been omitted", repo:"SKILL-57-RECOGNIZE-WHEN-PREPOSITIONS-HAVE-BEEN-OMITTED" },
+  { s:"structure", tag:"Skill 58", title:"Distinguish “make” and “do”", repo:"SKILL-58-DISTINGUISH-MAKE-AND-DO" },
+  { s:"structure", tag:"Skill 59", title:"Distinguish “like”, “alike”, “unlike” and “dislike”", repo:"SKILL-59-DISTINGUISH-LIKE-ALIKE-UNLIKE-AND-DISLIKE" },
+  { s:"structure", tag:"Skill 60", title:"Distinguish “other”, “another” and “others”", repo:"SKILL-60-DISTINGUISH-OTHER-ANOTHER-AND-OTHERS" }  ,{ s:"listening", tag:"Part C", title:"The Listening Part C questions", repo:"The-Listening-Part-C-Questions" }
+];
+const SECTIONS = { listening:"Listening Comprehension", structure:"Structure and Written Expression", reading:"Reading Comprehension" };
+let filter = "all";
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let html = "", total = 0;
+  for (const [key, label] of Object.entries(SECTIONS)){
+    if (filter !== "all" && filter !== key) continue;
+    const items = SKILLS.filter(x => x.s === key && (!q || (x.tag + " " + x.title).toLowerCase().includes(q)));
+    if (!items.length) continue;
+    total += items.length;
+    html += `<section class="group ${key}"><div class="group-head"><h2>${label}</h2><span class="count">${items.length} ${items.length === 1 ? "skill" : "skills"}</span></div><div class="grid">` +
+      items.map(x => `<a class="card" href="${BASE + x.repo}/" target="_blank" rel="noopener"><span class="tag">${esc(x.tag)}</span><h3>${esc(x.title)}</h3><span class="go">Open →</span></a>`).join("") +
+      `</div></section>`;
+  }
+  document.getElementById("groups").innerHTML = html;
+  document.getElementById("empty").hidden = total > 0;
+}
+document.getElementById("q").addEventListener("input", render);
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+}));
+render();
+</script>
+</body>
+</html>
