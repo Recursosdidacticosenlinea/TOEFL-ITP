@@ -1,6 +1,6 @@
 # TOEFL ITP Skills Practice
 
-Página única que reúne todas las skills de TOEFL ITP del CAA Virtual (BUAP).
+Página única que reúne todas las skills de TOEFL ITP, basadas en el libro Longman Preparation Course for the TOEFL Test (Pearson Education, Inc.).
 Cada skill sigue publicada en su propio repositorio de GitHub (cuenta Recursosdidacticosenlinea);
 esta página solo las enlaza, organizadas en Listening (19), Structure and Written Expression (60) y Reading (13).
 
